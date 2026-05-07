@@ -1,0 +1,70 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-display: sans-serif;
+  --font-body: sans-serif;
+
+  --color-navy: #0f3460;
+  --color-navy-dark: #0a2447;
+  --color-navy-light: #1a4a7a;
+  --color-gold: #c9a84c;
+  --color-gold-light: #e8c76a;
+  --color-gold-dark: #a8893a;
+  --color-rouge: #e94560;
+  --color-rouge-dark: #c73652;
+  --color-surface: #f8f7f4;
+
+  --animate-shimmer: shimmer 1.5s infinite;
+
+  --keyframes-shimmer: {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  };
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-surface font-body text-slate-900 antialiased;
+  }
+
+  button,
+  select,
+  input {
+    @apply outline-none;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #0f3460;
+    border-radius: 9999px;
+  }
+}
+
+.card-enter-active {
+  transition: all 0.4s ease;
+}
+
+.card-enter-from {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.card-move {
+  transition: transform 0.3s ease;
+}
